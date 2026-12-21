@@ -1,0 +1,139 @@
+:root {
+  --bg-color: #111827;
+  --card-color: #1f2937;
+  --accent: #10b981;
+  --text-color: #f3f4f6;
+  --alert-color: #ef4444;
+  --lamp-off: #374151;
+  --lamp-dim: #fcd34d;
+  --lamp-bright: #facc15;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--accent);
+}
+
+.street {
+  display: flex;
+  gap: 50px;
+  margin: 2rem 0;
+}
+
+.lamp-post {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lamp {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: var(--lamp-off);
+  box-shadow: none;
+  transition: 0.4s ease-in-out;
+}
+
+.lamp.dim {
+  background: var(--lamp-dim);
+  box-shadow: 0 0 10px var(--lamp-dim);
+}
+
+.lamp.on {
+  background: var(--lamp-bright);
+  box-shadow: 0 0 30px var(--lamp-bright);
+  animation: pulse 1.5s infinite;
+}
+
+.lamp.failed {
+  background: var(--alert-color);
+  box-shadow: 0 0 25px var(--alert-color);
+  animation: flicker 0.5s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 10px var(--lamp-bright); }
+  50% { box-shadow: 0 0 30px var(--lamp-bright); }
+  100% { box-shadow: 0 0 10px var(--lamp-bright); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.controls {
+  margin: 1.5rem 0;
+}
+
+.controls button {
+  margin: 0.5rem;
+  padding: 10px 20px;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.controls button:hover {
+  background: #059669;
+}
+
+.status {
+  background: var(--card-color);
+  padding: 1.5rem;
+  border-radius: 10px;
+  max-width: 400px;
+  text-align: left;
+  margin-top: 1rem;
+}
+
+.status p {
+  margin: 0.6rem 0;
+}
+
+.alert {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: bold;
+  margin-top: 1rem;
+  animation: flicker 1s infinite;
+}
+
+.log-box {
+  margin-top: 1rem;
+  background: #1e293b;
+  padding: 1rem;
+  border-radius: 8px;
+  max-height: 150px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+}
+
+.hidden {
+  display: none;
+}
+
+footer {
+  margin-top: 3rem;
+  color: #6b7280;
+  font-size: 0.85rem;
+}

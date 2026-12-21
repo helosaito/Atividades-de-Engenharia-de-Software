@@ -1,0 +1,71 @@
+let presence = false;
+let lightLevel = 0; // 0: Alta, 1: Média, 2: Escuro
+let failure = false;
+const logs = [];
+
+function updateSystem() {
+  const presenceEl = document.getElementById("presence");
+  const lightEl = document.getElementById("light");
+  const consumptionEl = document.getElementById("consumption");
+  const failureAlert = document.getElementById("failureAlert");
+  const logBox = document.getElementById("log");
+
+  const lightLevels = ["Alta", "Média", "Baixa"];
+  presenceEl.textContent = presence ? "Detectada" : "Não detectada";
+  lightEl.textContent = lightLevels[lightLevel];
+
+  let consumption = 0;
+
+  for (let i = 1; i <= 3; i++) {
+    const lamp = document.getElementById(`lamp${i}`);
+    if (failure && i === 2) {
+      lamp.className = "lamp failed";
+    } else if (presence) {
+      if (lightLevel === 2) {
+        lamp.className = "lamp on";
+        consumption += 20;
+      } else if (lightLevel === 1) {
+        lamp.className = "lamp dim";
+        consumption += 10;
+      } else {
+        lamp.className = "lamp";
+      }
+    } else {
+      lamp.className = "lamp";
+    }
+  }
+
+  consumptionEl.textContent = `${consumption}W`;
+  failureAlert.classList.toggle("hidden", !failure);
+  logBox.innerHTML = logs.slice(-6).reverse().join("<br>");
+}
+
+function togglePresence() {
+  presence = !presence;
+  logEvento(`Presença ${presence ? "detectada" : "não detectada"}`);
+  updateSystem();
+}
+
+function cycleLight() {
+  lightLevel = (lightLevel + 1) % 3;
+  const nivel = ["Alta", "Média", "Baixa"][lightLevel];
+  logEvento(`Luminosidade ajustada para ${nivel}`);
+  updateSystem();
+}
+
+function simulateFailure() {
+  failure = !failure;
+  if (failure) {
+    logEvento("Falha simulada no Poste 2");
+  } else {
+    logEvento("Falha resolvida");
+  }
+  updateSystem();
+}
+
+function logEvento(evento) {
+  const hora = new Date().toLocaleTimeString();
+  logs.push(`[${hora}] ${evento}`);
+}
+
+updateSystem();

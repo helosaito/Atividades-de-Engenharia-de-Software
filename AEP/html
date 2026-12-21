@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Iluminação Inteligente Avançado</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>💡 Iluminação Inteligente - Maringá</h1>
+
+  <div class="street">
+    <div class="lamp-post">
+      <div class="lamp" id="lamp1"></div>
+      <span>Poste 1</span>
+    </div>
+    <div class="lamp-post">
+      <div class="lamp" id="lamp2"></div>
+      <span>Poste 2</span>
+    </div>
+    <div class="lamp-post">
+      <div class="lamp" id="lamp3"></div>
+      <span>Poste 3</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="togglePresence()">👤 Alternar Presença</button>
+    <button onclick="cycleLight()">🌘 Alternar Luminosidade</button>
+    <button onclick="simulateFailure()">🚨 Simular Falha</button>
+  </div>
+
+  <div class="status">
+    <h2>Status do Sistema</h2>
+    <p>Presença: <span id="presence">Não detectada</span></p>
+    <p>Luminosidade: <span id="light">Alta</span></p>
+    <p>Consumo: <span id="consumption">0W</span></p>
+    <div class="alert hidden" id="failureAlert">🚨 Falha detectada no Poste 2!</div>
+    <h3>Eventos:</h3>
+    <div id="log" class="log-box"></div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 - Projeto AEP | Iluminação Sustentável <br><br>
+     Alunos:
+     <br> Heloísa Sayuri Silva Saito RA: 240626312-2
+    <br> Maria Eduarda de Castro Lachimia RA: 24055202-2
+    <br> Lucas Leonardo Reche RA: 24434588-2 </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
